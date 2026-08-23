@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Pizza Dough Calculator</title>
+<style>
+:root{
+  --bg:#f3f4f6;
+  --card:#fff;
+  --text:#111827;
+  --muted:#6b7280;
+  --line:#dfe3e8;
+  --accent:#2563eb;
+  --soft:#eff6ff;
+  --danger:#b91c1c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  padding:4px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+.app{
+  width:min(680px,100%);
+  margin:0 auto;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+header{
+  padding:8px 10px 6px;
+  border-bottom:1px solid var(--line);
+}
+h1{margin:0;font-size:18px;line-height:1.1}
+.sub{margin-top:3px;color:var(--muted);font-size:10px}
+main{padding:8px 10px 9px}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+.control-card{
+  min-width:0;
+  padding:6px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fafafa;
+}
+.control-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+  margin-bottom:4px;
+  font-size:10px;
+  font-weight:800;
+}
+.control-value{font-size:17px;font-weight:900;line-height:1}
+.step-row{
+  display:grid;
+  grid-template-columns:34px 1fr 34px;
+  gap:5px;
+  align-items:center;
+}
+.step-btn{
+  width:34px;
+  height:34px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:#fff;
+  color:var(--text);
+  font-size:18px;
+  line-height:1;
+  font-weight:800;
+  cursor:pointer;
+}
+input[type="range"]{width:100%;margin:0;accent-color:var(--accent)}
+.direct-input{
+  width:64px;
+  height:27px;
+  border:1px solid #cfd4dc;
+  border-radius:7px;
+  padding:3px 5px;
+  font:inherit;
+  font-size:12px;
+  font-weight:800;
+  text-align:right;
+  background:#fff;
+}
+.direct-wrap{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:8px 1px 4px;
+  font-size:11px;
+  font-weight:800;
+}
+.section-title span{
+  color:var(--muted);
+  font-size:9px;
+  font-weight:600;
+}
+.formula{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:4px;
+}
+.formula-item{min-width:0}
+.formula-item label{
+  display:block;
+  margin-bottom:2px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:700;
+}
+.formula-input{position:relative}
+.formula-input input{
+  width:100%;
+  height:30px;
+  border:1px solid #cfd4dc;
+  border-radius:7px;
+  padding:4px 27px 4px 5px;
+  font:inherit;
+  font-size:11px;
+  font-weight:800;
+  outline:none;
+}
+.formula-input input:focus,.direct-input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(37,99,235,.1);
+}
+.formula-unit{
+  position:absolute;
+  right:5px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  font-size:8px;
+  font-weight:800;
+  pointer-events:none;
+}
+
+.results{
+  margin-top:8px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow:visible;
+}
+.row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px;
+  align-items:center;
+  min-height:31px;
+  padding:4px 7px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  position:relative;
+}
+.row:last-child{border-bottom:0}
+.row:nth-child(even){background:#fafafa}
+.name{font-weight:700}
+.amount-wrap{display:flex;align-items:center;gap:3px}
+.amount{
+  font-size:13px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+}
+.result-unit{
+  min-width:38px;
+  height:25px;
+  padding:0 6px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#f5f6f8;
+  color:var(--accent);
+  font:inherit;
+  font-size:10px;
+  font-weight:900;
+  cursor:pointer;
+}
+.result-unit::after{content:"▾";margin-left:3px;font-size:8px}
+.unit-menu{
+  position:absolute;
+  right:5px;
+  top:29px;
+  z-index:20;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:3px;
+  padding:4px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  box-shadow:0 8px 20px rgba(0,0,0,.14);
+}
+.unit-option{
+  min-width:42px;
+  height:29px;
+  border:0;
+  border-radius:6px;
+  background:#f3f4f6;
+  color:var(--text);
+  font:inherit;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+.unit-option.active{background:var(--accent);color:#fff}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
+  padding:7px 8px;
+  border-radius:8px;
+  background:var(--soft);
+  color:#1e3a8a;
+  font-size:11px;
+  font-weight:800;
+}
+.total strong{font-size:15px;font-variant-numeric:tabular-nums}
+.error{
+  display:none;
+  margin-top:5px;
+  color:var(--danger);
+  font-size:9px;
+  font-weight:700;
+}
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin-top:6px;
+}
+.action{
+  height:32px;
+  border:0;
+  border-radius:8px;
+  font:inherit;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+}
+.reset{background:#eef0f3;color:#1f2937}
+.copy{background:var(--accent);color:#fff}
+.note{margin-top:5px;color:var(--muted);font-size:8px;line-height:1.3}
+
+@media(max-width:480px){
+  h1{font-size:17px}
+  header{padding:7px 8px 5px}
+  main{padding:7px 8px 8px}
+  .controls{gap:5px}
+  .formula{gap:3px}
+  .formula-input input{font-size:10px;padding-right:25px}
+  .unit-option{min-width:38px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Personal Pizza Dough</h1>
+    <div class="sub">Reference recipe: 6 pizzas × 250 g. Change quantity and the whole recipe scales.</div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <div class="control-card">
+        <div class="control-title">
+          <span>Pizzas</span>
+          <span class="control-value" id="pizzaCount">6</span>
+        </div>
+        <div class="step-row">
+          <button class="step-btn" id="pizzaMinus" type="button" aria-label="One fewer pizza">−</button>
+          <input id="pizzaSlider" type="range" min="1" max="20" step="1" value="6" aria-label="Number of pizzas">
+          <button class="step-btn" id="pizzaPlus" type="button" aria-label="One more pizza">+</button>
+        </div>
+      </div>
+
+      <div class="control-card">
+        <div class="control-title">
+          <span>Grams / Pizza</span>
+          <div class="direct-wrap">
+            <input class="direct-input" id="ballWeight" type="number" inputmode="decimal" min="100" max="500" step="5" value="250">
+            <span>g</span>
+          </div>
+        </div>
+        <div class="step-row">
+          <button class="step-btn" id="weightMinus" type="button" aria-label="Decrease grams per pizza">−</button>
+          <input id="weightSlider" type="range" min="100" max="500" step="5" value="250" aria-label="Grams per pizza">
+          <button class="step-btn" id="weightPlus" type="button" aria-label="Increase grams per pizza">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <div>Default Formula</div>
+      <span>Reference batch = 1,500 g total dough</span>
+    </div>
+
+    <div class="formula">
+      <div class="formula-item">
+        <label for="hydration">Hydration</label>
+        <div class="formula-input">
+          <input id="hydration" type="number" inputmode="decimal" min="0" max="150" step="0.1" value="70">
+          <span class="formula-unit">%</span>
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <label for="yeast">Yeast</label>
+        <div class="formula-input">
+          <input id="yeast" type="number" inputmode="decimal" min="0" step="0.1" value="1">
+          <span class="formula-unit">tbsp</span>
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <label for="sugar">Sugar</label>
+        <div class="formula-input">
+          <input id="sugar" type="number" inputmode="decimal" min="0" step="0.1" value="2">
+          <span class="formula-unit">tbsp</span>
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <label for="salt">Salt</label>
+        <div class="formula-input">
+          <input id="salt" type="number" inputmode="decimal" min="0" step="0.1" value="1">
+          <span class="formula-unit">tbsp</span>
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <label for="oil">Oil</label>
+        <div class="formula-input">
+          <input id="oil" type="number" inputmode="decimal" min="0" step="0.1" value="2">
+          <span class="formula-unit">tbsp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="row" data-key="flour">
+        <div class="name">Bread Flour</div>
+        <div class="amount-wrap">
+          <span class="amount" id="outFlour">0</span>
+          <button class="result-unit" data-unit-button="flour" type="button">g</button>
+        </div>
+      </div>
+
+      <div class="row" data-key="water">
+        <div class="name">Water</div>
+        <div class="amount-wrap">
+          <span class="amount" id="outWater">0</span>
+          <button class="result-unit" data-unit-button="water" type="button">g</button>
+        </div>
+      </div>
+
+      <div class="row" data-key="yeast">
+        <div class="name">Yeast</div>
+        <div class="amount-wrap">
+          <span class="amount" id="outYeast">0</span>
+          <button class="result-unit" data-unit-button="yeast" type="button">g</button>
+        </div>
+      </div>
+
+      <div class="row" data-key="sugar">
+        <div class="name">Sugar</div>
+        <div class="amount-wrap">
+          <span class="amount" id="outSugar">0</span>
+          <button class="result-unit" data-unit-button="sugar" type="button">g</button>
+        </div>
+      </div>
+
+      <div class="row" data-key="salt">
+        <div class="name">Salt</div>
+        <div class="amount-wrap">
+          <span class="amount" id="outSalt">0</span>
+          <button class="result-unit" data-unit-button="salt" type="button">g</button>
+        </div>
+      </div>
+
+      <div class="row" data-key="oil">
+        <div class="name">Oil</div>
+        <div class="amount-wrap">
+          <span class="amount" id="outOil">0</span>
+          <button class="result-unit" data-unit-button="oil" type="button">g</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="total">
+      <span id="totalLabel">6 × 250 g dough balls</span>
+      <strong id="outTotal">1,500 g</strong>
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <div class="actions">
+      <button class="action reset" id="resetBtn" type="button">Reset</button>
+      <button class="action copy" id="copyBtn" type="button">Copy Recipe</button>
+    </div>
+
+    <div class="note">Tap any result unit to switch that ingredient between g, oz, tbsp, and tsp. Volume conversions are approximate.</div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  const REF_TOTAL_G = 1500;
+  const G_PER_OZ = 28.349523125;
+
+  const gramsPerTbsp = {
+    flour: 7.5,
+    water: 14.7868,
+    yeast: 9.3,
+    sugar: 12.5,
+    salt: 18.0,
+    oil: 13.6
+  };
+
+  const defaults = {
+    pizzas: 6,
+    ballWeight: 250,
+    hydration: 70,
+    yeastTbsp: 1,
+    sugarTbsp: 2,
+    saltTbsp: 1,
+    oilTbsp: 2
+  };
+
+  const displayUnits = {
+    flour: 'g',
+    water: 'g',
+    yeast: 'tbsp',
+    sugar: 'tbsp',
+    salt: 'tbsp',
+    oil: 'tbsp'
+  };
+
+  const pizzaSlider = $('pizzaSlider');
+  const weightSlider = $('weightSlider');
+  const ballWeight = $('ballWeight');
+
+  let recipe = null;
+  let openMenu = null;
+
+  const clamp = (v,min,max) => Math.min(max,Math.max(min,v));
+  const num = (el,fallback=0) => {
+    const v = parseFloat(el.value);
+    return Number.isFinite(v) ? v : fallback;
+  };
+
+  const fmt = (v,d=1) => {
+    const p = 10 ** d;
+    const r = Math.round(v*p)/p;
+    return r.toLocaleString(undefined,{
+      minimumFractionDigits:Number.isInteger(r)?0:Math.min(1,d),
+      maximumFractionDigits:d
+    });
+  };
+
+  function gramsFromTbsp(key, tbsp){
+    return tbsp * gramsPerTbsp[key];
+  }
+
+  function convertFromGrams(key, grams, unit){
+    if(unit === 'g') return grams;
+    if(unit === 'oz') return grams / G_PER_OZ;
+    if(unit === 'tbsp') return grams / gramsPerTbsp[key];
+    if(unit === 'tsp') return grams / (gramsPerTbsp[key] / 3);
+    return grams;
+  }
+
+  function formatAmount(key, grams){
+    const unit = displayUnits[key];
+    const v = convertFromGrams(key, grams, unit);
+    if(unit === 'g') return fmt(v, v < 10 ? 2 : 1);
+    return fmt(v,2);
+  }
+
+  function closeMenu(){
+    if(openMenu){
+      openMenu.remove();
+      openMenu = null;
+    }
+  }
+
+  function showUnitMenu(button,key){
+    closeMenu();
+
+    const menu = document.createElement('div');
+    menu.className = 'unit-menu';
+
+    ['g','oz','tbsp','tsp'].forEach(unit => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'unit-option' + (displayUnits[key] === unit ? ' active' : '');
+      b.textContent = unit;
+      b.addEventListener('click',e => {
+        e.stopPropagation();
+        displayUnits[key] = unit;
+        closeMenu();
+        renderResults();
+      });
+      menu.appendChild(b);
+    });
+
+    button.closest('.row').appendChild(menu);
+    openMenu = menu;
+  }
+
+  function renderResults(){
+    if(!recipe) return;
+
+    const rows = {
+      flour:['outFlour',recipe.flourG],
+      water:['outWater',recipe.waterG],
+      yeast:['outYeast',recipe.yeastG],
+      sugar:['outSugar',recipe.sugarG],
+      salt:['outSalt',recipe.saltG],
+      oil:['outOil',recipe.oilG]
+    };
+
+    Object.entries(rows).forEach(([key,[id,grams]]) => {
+      $(id).textContent = formatAmount(key,grams);
+      document.querySelector(`[data-unit-button="${key}"]`).textContent = displayUnits[key];
+    });
+  }
+
+  function calculate(){
+    const pizzas = clamp(parseInt(pizzaSlider.value,10)||1,1,20);
+    const perPizza = clamp(num(ballWeight,defaults.ballWeight),100,500);
+    const targetTotalG = pizzas * perPizza;
+
+    const hydration = Math.max(0,num($('hydration'),defaults.hydration));
+    const yeastTbsp = Math.max(0,num($('yeast'),defaults.yeastTbsp));
+    const sugarTbsp = Math.max(0,num($('sugar'),defaults.sugarTbsp));
+    const saltTbsp = Math.max(0,num($('salt'),defaults.saltTbsp));
+    const oilTbsp = Math.max(0,num($('oil'),defaults.oilTbsp));
+
+    const yeastRefG = gramsFromTbsp('yeast',yeastTbsp);
+    const sugarRefG = gramsFromTbsp('sugar',sugarTbsp);
+    const saltRefG = gramsFromTbsp('salt',saltTbsp);
+    const oilRefG = gramsFromTbsp('oil',oilTbsp);
+    const fixedRefG = yeastRefG + sugarRefG + saltRefG + oilRefG;
+
+    const denominator = 1 + hydration/100;
+    const flourRefG = (REF_TOTAL_G - fixedRefG) / denominator;
+
+    if(!Number.isFinite(flourRefG) || flourRefG <= 0){
+      $('error').style.display = 'block';
+      $('error').textContent = 'Formula amounts are too large for the 1,500 g reference batch.';
+      return;
+    }
+
+    $('error').style.display = 'none';
+
+    const waterRefG = flourRefG * hydration/100;
+    const scale = targetTotalG / REF_TOTAL_G;
+
+    recipe = {
+      pizzas,
+      perPizza,
+      targetTotalG,
+      flourG: flourRefG * scale,
+      waterG: waterRefG * scale,
+      yeastG: yeastRefG * scale,
+      sugarG: sugarRefG * scale,
+      saltG: saltRefG * scale,
+      oilG: oilRefG * scale
+    };
+
+    $('pizzaCount').textContent = pizzas;
+    $('totalLabel').textContent = `${pizzas} × ${fmt(perPizza,1)} g dough ${pizzas===1?'ball':'balls'}`;
+    $('outTotal').textContent = `${fmt(targetTotalG,1)} g`;
+
+    renderResults();
+  }
+
+  pizzaSlider.addEventListener('input',calculate);
+
+  $('pizzaMinus').addEventListener('click',() => {
+    pizzaSlider.value = Math.max(+pizzaSlider.min,+pizzaSlider.value-1);
+    calculate();
+  });
+
+  $('pizzaPlus').addEventListener('click',() => {
+    pizzaSlider.value = Math.min(+pizzaSlider.max,+pizzaSlider.value+1);
+    calculate();
+  });
+
+  weightSlider.addEventListener('input',() => {
+    ballWeight.value = weightSlider.value;
+    calculate();
+  });
+
+  ballWeight.addEventListener('input',() => {
+    const v = clamp(num(ballWeight,defaults.ballWeight),100,500);
+    weightSlider.value = v;
+    calculate();
+  });
+
+  ballWeight.addEventListener('change',() => {
+    const v = Math.round(clamp(num(ballWeight,defaults.ballWeight),100,500)/5)*5;
+    ballWeight.value = v;
+    weightSlider.value = v;
+    calculate();
+  });
+
+  $('weightMinus').addEventListener('click',() => {
+    const v = clamp(num(ballWeight,defaults.ballWeight)-5,100,500);
+    ballWeight.value = v;
+    weightSlider.value = v;
+    calculate();
+  });
+
+  $('weightPlus').addEventListener('click',() => {
+    const v = clamp(num(ballWeight,defaults.ballWeight)+5,100,500);
+    ballWeight.value = v;
+    weightSlider.value = v;
+    calculate();
+  });
+
+  ['hydration','yeast','sugar','salt','oil'].forEach(id => {
+    $(id).addEventListener('input',calculate);
+  });
+
+  document.querySelectorAll('[data-unit-button]').forEach(button => {
+    button.addEventListener('click',e => {
+      e.stopPropagation();
+      showUnitMenu(button,button.dataset.unitButton);
+    });
+  });
+
+  document.addEventListener('click',closeMenu);
+
+  $('resetBtn').addEventListener('click',() => {
+    pizzaSlider.value = defaults.pizzas;
+    ballWeight.value = defaults.ballWeight;
+    weightSlider.value = defaults.ballWeight;
+
+    $('hydration').value = defaults.hydration;
+    $('yeast').value = defaults.yeastTbsp;
+    $('sugar').value = defaults.sugarTbsp;
+    $('salt').value = defaults.saltTbsp;
+    $('oil').value = defaults.oilTbsp;
+
+    displayUnits.flour = 'g';
+    displayUnits.water = 'g';
+    displayUnits.yeast = 'tbsp';
+    displayUnits.sugar = 'tbsp';
+    displayUnits.salt = 'tbsp';
+    displayUnits.oil = 'tbsp';
+    closeMenu();
+    calculate();
+  });
+
+  $('copyBtn').addEventListener('click',async() => {
+    calculate();
+    if(!recipe) return;
+
+    const line = (label,key,grams) =>
+      `${label}: ${formatAmount(key,grams)} ${displayUnits[key]}`;
+
+    const text =
+`Personal Pizza Dough
+Pizzas: ${recipe.pizzas}
+Dough per pizza: ${fmt(recipe.perPizza,1)} g
+Total dough: ${fmt(recipe.targetTotalG,1)} g
+
+${line('Bread Flour','flour',recipe.flourG)}
+${line('Water','water',recipe.waterG)}
+${line('Yeast','yeast',recipe.yeastG)}
+${line('Sugar','sugar',recipe.sugarG)}
+${line('Salt','salt',recipe.saltG)}
+${line('Oil','oil',recipe.oilG)}`;
+
+    try{
+      await navigator.clipboard.writeText(text);
+      const btn = $('copyBtn');
+      const old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => btn.textContent = old,1000);
+    }catch{
+      window.prompt('Copy recipe:',text);
+    }
+  });
+
+  calculate();
+})();
+</script>
+</body>
+</html>

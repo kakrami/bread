@@ -3,190 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f5f1">
+<meta name="theme-color" content="#164d3c">
 <title>Personal Pizza Dough</title>
 <style>
-:root{color-scheme:light;--bg:#f4f5f1;--paper:#fff;--text:#222824;--muted:#66716a;--line:#dfe4dd;--soft:#f6f7f4;--accent:#27634c;--accent-light:#e8f1eb;--danger:#a42b2b;--radius:12px}
+:root{
+  color-scheme:light;
+  --text:#172f28;--muted:#536b62;--accent:#13634c;--line:#dce6df;
+  --soft:#f2f6f3;--mint:#e3f1e9;--danger:#a32c26;
+  --step:44px;--row:42px;--gap:7px;--pad:14px;--heading:32px;--header:62px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit}
-button,select{cursor:pointer}
-button{color:inherit}
-button:disabled{cursor:default;opacity:.42}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.app{max-width:680px;margin:5px auto;padding:0 8px calc(5px + env(safe-area-inset-bottom))}
-header{padding:2px 3px 7px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{margin:0;font-size:21px;font-weight:760;letter-spacing:-.7px;line-height:1.15}
-
-.hint{color:var(--muted);font-size:11px;margin-top:2px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:8px;margin-bottom:6px}
-.batch-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.control{min-width:0}
-.field-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 1px 3px;min-height:20px}
-.field-label{font-size:13px;font-weight:700;color:var(--text)}
-.field-reset{border:0;background:transparent;color:var(--accent);padding:0 5px;min-width:25px;height:24px;border-radius:6px;font-size:17px;line-height:1}
-.field-reset[hidden]{display:none}
-.field-reset:hover{background:var(--accent-light)}
-.ribbon{display:grid;grid-template-columns:1fr 1fr minmax(66px,1.35fr) 1fr 1fr;gap:2px;border-radius:10px;background:var(--soft);padding:2px;align-items:stretch;border:1px solid var(--line)}
-.ribbon.compact{grid-template-columns:38px minmax(0,1fr) 38px}
-.jump{border:0;border-radius:7px;background:transparent;min-width:0;min-height:40px;padding:2px 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-variant-numeric:tabular-nums;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.jump:hover:not(:disabled){background:#e8ece7}
-.jump:active:not(:disabled){background:#dbe7dd}
-.jump-main{font-size:13px;font-weight:650;line-height:1.2}
-.jump-delta{font-size:10px;line-height:1.3;color:var(--muted)}
-
-.compact .jump{min-height:36px;font-size:21px;font-weight:500}
-.value-shell{position:relative;min-width:0;display:flex;align-items:stretch}
-.num-value{border:0;background:var(--accent-light);color:#21583f;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 1px;min-width:0;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;font-variant-numeric:tabular-nums}
-.num-value:hover{background:#dbeadf}
-
-.value-main{font-size:19px;font-weight:760;letter-spacing:-.45px;line-height:1.14;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.value-unit{font-size:10px;font-weight:650;color:var(--accent);line-height:1.15}
-
-.compact .value-main{font-size:17px}
-.scrub-mark{width:18px;height:3px;border-radius:4px;background:currentColor;opacity:.25;margin-top:2px}
-.num-editor{width:100%;min-width:0;min-height:38px;border:1px solid var(--accent);border-radius:7px;background:#fff;text-align:center;color:var(--text);font-size:16px;font-weight:700;outline-offset:0;padding:3px 2px; font-variant-numeric:tabular-nums}
-.num-editor[aria-invalid=true]{border-color:var(--danger);outline-color:var(--danger)}
-.ribbon.is-editing,.ribbon.compact.is-editing{grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none!important}
+body{margin:0;background:#f0f4f1;color:var(--text);font:15px/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{color:inherit;font:inherit;min-width:0;border:0;background:transparent;padding:0}
+button,select{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.app{max-width:560px;margin:clamp(0px,calc(40vh - 303px),24px) auto;background:white;border-radius:18px;box-shadow:0 5px 25px #163e2910,0 0 0 1px #163e2910}
+header,.section-heading,.field-heading,.total{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 var(--pad);min-height:var(--header);background:#164d3c;color:white;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+h1,h2{margin:0;line-height:1.15;font-weight:720}
+h1{font-size:21px;letter-spacing:-.6px}
+.hint,.section-meta,.total-detail{font-size:12px;color:var(--muted)}
+.hint{color:#d4e9dd;margin-top:3px}
+.total{flex-direction:column;align-items:flex-end;gap:1px}
+.total .num-value::before{content:"";position:absolute;inset:-15px 0 -3px 0}
+.total-label{font-size:11px;color:#d4e9dd}
+.total .num-value{color:white;min-height:25px;padding:0;font-size:20px}
+.total .value-unit{color:#d4e9dd}
+.total :focus-visible{outline-color:white}
+main{padding:var(--gap) var(--pad) max(var(--gap),env(safe-area-inset-bottom))}
+.panel+.panel,.results-panel{margin-top:var(--gap);border-top:1px solid var(--line)}
+.section-heading{min-height:var(--heading);gap:4px}
+h2{font-size:15px;letter-spacing:-.2px}
+.batch-grid,.formula-grid,.control,.ribbon,.actions,.result-row{display:grid;min-width:0}
+.batch-grid{gap:var(--gap)}
+.control{grid-template-columns:26% minmax(0,1fr);align-items:center;gap:4px}
+.field-heading{min-width:0;position:relative;gap:2px}
+.batch-grid .field-heading,.hydration-row .field-heading{flex-wrap:wrap;row-gap:0}
+.field-label,.result-name{font-size:14px;font-weight:600}
+.field-reset{width:30px;height:30px;border-radius:50%;color:var(--accent);font-size:18px;flex-shrink:0}
+.ribbon{grid-template-columns:1fr 1fr minmax(80px,1.75fr) 1fr 1fr;height:var(--step);background:var(--soft);border-radius:10px;gap:1px}
+.jump{display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:16px;font-weight:650;color:var(--accent);touch-action:pan-y pinch-zoom}
+.jump.coarse{font-size:14px;color:var(--muted);font-weight:570}
+.jump:first-child{border-right:1px solid var(--line);border-radius:10px 0 0 10px}
+.jump:last-child{border-left:1px solid var(--line);border-radius:0 10px 10px 0}
+.value-shell{min-width:0;position:relative;display:flex;align-items:stretch}
+.num-value{width:100%;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;cursor:ew-resize;touch-action:pan-y pinch-zoom;color:#114d39;border-radius:9px;font-size:18px;font-weight:730;white-space:nowrap;letter-spacing:-.3px}
+.ribbon .num-value{background:var(--mint);border:1px solid #cce4d6}
+.value-unit{font-size:12px;font-weight:550;letter-spacing:0}
+.edit-icon{height:13px;width:13px;margin-left:2px;opacity:.78}
+.formula-grid{grid-template-columns:1fr 1fr;gap:3px 12px;margin-top:3px}
+.formula-grid .control{display:block}
+.formula-grid .field-heading{height:24px}
+.formula-grid .field-label{font-size:13px}
+.formula-grid .field-reset{height:24px}
+.ribbon.compact{grid-template-columns:min(30%,var(--step)) minmax(0,1fr) min(30%,var(--step))}
+.compact .jump{font-size:22px;font-weight:500;border:none}
+.compact .num-value{font-size:17px}
+.num-value.long{font-size:15px;letter-spacing:-.5px}
+.ribbon .long{flex-direction:column;gap:0;line-height:1.05}
+.ribbon .long .value-unit{font-size:10px}
+.ribbon.is-editing{grid-template-columns:minmax(0,1fr)}
 .ribbon.is-editing .jump{display:none}
-
-.ribbon.is-editing .num-editor{min-height:40px;padding:5px 12px}
-.derived-shell.is-editing{width:clamp(105px,28vw,150px);min-width:105px}
-.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:7px;margin:0 0 5px}
-h2{font-size:15px;font-weight:750;margin:0}
-.section-meta{color:var(--muted);font-size:11px;text-align:right}
-.total{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;background:var(--accent-light);border:1px solid #d7e5da;border-radius:9px;margin:5px 0 0}
-.total-label{font-size:13px;font-weight:700;color:#28573e}
-
-.total-detail{font-size:10px;color:var(--muted);margin-top:0}
-.derived-shell{min-width:92px}
-.derived-shell .num-value{flex-direction:row;gap:5px;white-space:nowrap;justify-content:flex-end;background:transparent;padding:2px 3px;min-height:30px}
-.derived-shell .num-value:hover{background:#dbeadf}
-.derived-shell .value-main{font-size:20px;letter-spacing:-.4px;overflow:visible}
-.derived-shell .value-unit{font-size:12px;line-height:1.5}
-.edit-icon{width:13px;height:13px;flex:none;opacity:.65}
-
-.formula-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.hydration-row{display:grid;grid-template-columns:minmax(105px,1fr) minmax(0,2.4fr);gap:6px;align-items:center;padding-bottom:5px;margin-bottom:5px;border-bottom:1px solid var(--line)}
-.hydration-row .field-heading{margin:0;align-self:center}
-
-.formula-grid .field-heading{min-height:20px}
-.error,.status{font-size:12px;line-height:1.4;margin:0 1px 8px}
-.error{color:var(--danger);background:#fff3f3;border:1px solid #eed4d4;border-radius:7px;padding:8px}
-.error[hidden],.status[hidden]{display:none}
-.status{color:var(--muted)}
-
-.results-panel{padding-bottom:8px}
-.results-list{border-top:1px solid var(--line)}
-.result-row{display:grid;grid-template-columns:minmax(0,1fr) auto 82px;align-items:center;gap:9px;min-height:34px;border-bottom:1px solid var(--line)}
-.result-row:last-child{border-bottom:0}
-.result-name{font-weight:650;font-size:14px}
-.result-amount{font-weight:750;font-size:17px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.result-row .derived-shell{min-width:75px}
-.result-row .derived-shell .value-main{font-size:17px}
-.result-row .derived-shell .num-value{color:var(--text);padding-right:0}
-.result-row .derived-shell .num-value:hover{background:var(--soft)}
-.unit-select{display:block;width:100%;border:1px solid var(--line);background:var(--soft);height:29px;padding:0 7px;border-radius:7px;color:#31533f;font-size:13px;font-weight:650}
-.note{color:var(--muted);font-size:11px;margin:9px 1px 0;line-height:1.35}
-.actions{display:grid;grid-template-columns:minmax(82px,.75fr) minmax(0,1.3fr) 45px;gap:7px;margin:10px 0 0}
-
-.action{height:37px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
-.action.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.action:hover:not(:disabled){filter:brightness(.96)}
+.num-editor{width:100%;min-width:0;border-radius:8px;border:2px solid var(--accent);color:var(--text);background:white;text-align:center;outline:0;font-size:16px;font-weight:600}
+.num-editor[aria-invalid=true]{border-color:var(--danger)}
+.keyboard-mode{display:none}
+.derived-shell.is-editing{width:clamp(112px,32vw,165px);height:calc(var(--row) - 3px)}
+.total .derived-shell.is-editing{height:30px}
+@media(pointer:coarse){
+ .keyboard-mode{display:block;min-width:40px;border-radius:7px;color:var(--accent);background:var(--soft);font-weight:700;font-size:13px}
+}
+@media(hover:hover){
+ .jump:hover:not(:disabled),.field-reset:hover,.export-item:hover,.unit-select:hover{background:#e1ece6}
+ .ribbon .num-value:hover{background:#d6ebdf}
+}
+.jump:active:not(:disabled),.field-reset:active,.ribbon .num-value.scrubbing{color:white;background:var(--accent)}
+.result-row{grid-template-columns:minmax(0,1fr) auto 76px;gap:9px;align-items:center;min-height:var(--row);border-top:1px solid #e7eee9}
+.result-row .num-value,.result-amount{font-size:16px;font-weight:700;text-align:right;letter-spacing:-.2px}
+.result-row .num-value{justify-content:flex-end;min-height:calc(var(--row) - 2px);padding-left:5px}
+.result-row .edit-icon{order:-1;margin-right:3px}
+.unit-select{width:100%;height:calc(var(--row) - 4px);background:var(--soft);color:var(--accent);font-size:14px;border-radius:7px;padding:0 6px;font-weight:600}
+.actions{grid-template-columns:minmax(72px,1fr) 2fr var(--step);gap:7px;margin-top:var(--gap)}
+.action{height:var(--step);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:690;background:var(--soft);color:var(--accent)}
+.action.primary{background:var(--accent);color:white}
+.action:active{filter:brightness(.92)}
 .export-wrap{position:relative}
 .export-wrap>.action{width:100%}
-.export-menu{position:absolute;bottom:43px;right:0;min-width:164px;z-index:5;padding:4px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 5px 22px #20292324}
-.export-menu[hidden]{display:none}
-.export-item{width:100%;text-align:left;border:0;border-radius:6px;background:white;min-height:42px;padding:6px 10px;display:flex;gap:8px;align-items:center;white-space:nowrap;font-size:14px;font-weight:600}
-.export-item:hover,.export-item:focus-visible{background:var(--soft)}
+.export-menu{position:absolute;bottom:calc(100% + 6px);right:0;min-width:165px;z-index:5;padding:4px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 5px 22px #20292324}
+.export-item{width:100%;text-align:left;border-radius:7px;min-height:44px;padding:6px 10px;display:flex;gap:8px;align-items:center;white-space:nowrap;font-size:14px;font-weight:600}
 .icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;background:#283e31;color:#fff;padding:10px 15px;border-radius:9px;box-shadow:0 3px 16px #0002;font-size:13px;max-width:calc(100% - 24px);width:max-content;line-height:1.45;pointer-events:none}
-.toast[hidden]{display:none}
+.error,.toast{position:fixed;z-index:10;bottom:calc(9px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#1b4537;color:white;border-radius:9px;padding:10px 14px;font-size:13px;line-height:1.4;width:max-content;max-width:calc(100% - 20px);pointer-events:none}
+.error{background:var(--danger);z-index:11}
 @media(max-width:580px){
- .app{margin:3px auto;padding:0 5px calc(3px + env(safe-area-inset-bottom))}
- header{padding:1px 2px 5px}
- h1{font-size:20px}
-
-.hint{font-size:10.5px;margin-top:1px}
- .panel{padding:6px;margin-bottom:5px;border-radius:10px}
- .batch-grid{grid-template-columns:1fr;gap:4px}
- .batch-grid .control,.hydration-row{display:grid;grid-template-columns:minmax(73px,24%) minmax(0,1fr);align-items:center;gap:5px}
- .field-heading,.hydration-row .field-heading{min-height:0;margin:0;justify-content:flex-start;flex-wrap:wrap;gap:0 2px}
- .field-label{font-size:12px;line-height:1.2}
- .field-reset{min-width:20px;height:19px;padding:0 2px;font-size:15px}
-
-.ribbon{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(45px,1.4fr) repeat(2,minmax(0,1fr));gap:2px;padding:2px}
-
-.ribbon.compact{grid-template-columns:25px minmax(0,1fr) 25px}
- .jump{min-height:35px;padding:1px 0;gap:0}
- .jump-main{font-size:12px}
- .jump-delta{font-size:9px}
- .num-value{padding:1px;gap:0}
-
-.value-main{font-size:18px;line-height:1.1}
- .value-unit{font-size:9px}
- .scrub-mark{height:2px;margin-top:1px;width:15px}
- .num-editor,.ribbon.is-editing .num-editor{min-height:35px;padding:2px 3px}
- .total{margin-top:4px;padding:3px 6px;gap:5px}
- .total-label{font-size:12px}
-
-.total-detail{font-size:10px}
- .derived-shell .num-value{min-height:28px}
- .derived-shell .value-main{font-size:18px}
- .section-heading{margin-bottom:4px;gap:3px}
- h2{font-size:14px}
- .section-meta{font-size:10px}
- .hydration-row{padding-bottom:4px;margin-bottom:4px}
-
-.formula-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-
-.formula-grid .control{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:3px}
-
-.formula-grid .field-heading{min-height:0;flex-direction:column;align-items:flex-start;gap:0}
-
-.formula-grid .field-label{font-size:11px}
-
-.compact .jump{min-height:31px;font-size:19px}
-
-.compact .value-main{font-size:15px}
- .result-row{grid-template-columns:minmax(0,1fr) auto 67px;gap:5px;min-height:32px}
- .result-name{font-size:13px}
- .result-amount,.result-row .derived-shell .value-main{font-size:15px}
- .result-row .derived-shell .num-value{min-height:28px;padding:0}
- .unit-select{height:27px;padding:0 3px;font-size:12px}
- .actions{grid-template-columns:minmax(65px,.7fr) minmax(0,1.3fr) 38px;gap:5px;margin-top:5px}
-
-.action{height:35px;font-size:13px}
- .export-menu{bottom:41px}
+ body{background:white}
+ .app{margin:0 auto;border-radius:0;box-shadow:none}
+ :root{--pad:10px}
 }
-@media(max-width:350px){
-
-.formula-grid .control{grid-template-columns:34px minmax(0,1fr);gap:2px}
-
-.ribbon.compact{grid-template-columns:22px minmax(0,1fr) 22px}
-
-.compact .value-main{font-size:14px}
- .batch-grid .value-main,.hydration-row .value-main{font-size:16px}
- .section-meta{font-size:9px}
+@media(max-width:420px){
+ .field-label{font-size:13px}
+ .field-heading{flex-wrap:wrap;justify-content:flex-start;gap:0}
+ .formula-grid .field-heading{justify-content:space-between}
+ .batch-grid .field-reset,.hydration-row .field-reset{height:23px;width:25px;font-size:16px}
+ .ribbon{grid-template-columns:1fr 1fr minmax(72px,1.85fr) 1fr 1fr}
+ .formula-grid{column-gap:8px}
 }
-@media(max-width:580px) and (min-height:740px){
- .app{margin:7px auto;padding-inline:8px}
- .panel{padding:8px;margin-bottom:7px}
- .jump{min-height:40px}
-
-.compact .jump{min-height:35px}
- .result-row{min-height:36px}
- .unit-select{height:30px}
-
-.action{height:39px}
+@media(max-width:365px){
+ :root{--pad:7px}
+ .field-label{font-size:12px}
+ .jump,.jump.coarse{font-size:13px}
+ .ribbon{grid-template-columns:1fr 1fr 68px 1fr 1fr}
+ .ribbon.compact{grid-template-columns:38px minmax(0,1fr) 38px}
+ .num-value{font-size:16px}
+ .compact .num-value{font-size:15px}
+ .value-unit{font-size:11px}
+ .result-row{gap:5px;grid-template-columns:minmax(0,1fr) auto 68px}
+ .hint,.section-meta,.total-detail{font-size:11px}
 }
-@media(prefers-reduced-motion:no-preference){button{transition:background-color .12s ease,filter .12s ease}}
+@media(max-height:759px){:root{--header:54px;--step:42px;--row:39px;--gap:5px;--heading:28px}}
+@media(max-height:699px){:root{--header:50px;--step:40px;--row:36px;--gap:4px;--heading:25px}}
+@media(max-height:649px){
+ :root{--header:48px;--step:38px;--row:34px;--heading:23px;--gap:3px}
+ .formula-grid .field-heading,.formula-grid .field-reset{height:21px}
+ .batch-grid .field-reset,.hydration-row .field-reset{height:20px}
+}
+@media(max-height:599px){
+ :root{--header:44px;--step:36px;--row:31px;--heading:21px;--gap:3px}
+ .hint{display:none}
+ .field-label{font-size:12px}
+ .total{flex-direction:row;gap:6px}
+ .total-label{display:none}
+ .total .num-value::before{inset:-6px 0}
+ .total .num-value{font-size:17px}
+ .batch-grid .field-reset,.hydration-row .field-reset{height:19px}
+}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div><h1>Personal Pizza Dough</h1><div class="hint">Tap to type · drag to adjust</div></div>
+    <div><h1>Pizza dough</h1><div class="hint">Tap to type · Drag to adjust</div></div>
+    <div class="total">
+      <div class="total-label">Total dough</div>
+      <div class="derived-shell value-shell" id="control-total"></div>
+    </div>
   </header>
   <main>
     <section class="panel" aria-label="Batch size">
@@ -194,13 +155,9 @@ h2{font-size:15px;font-weight:750;margin:0}
         <div class="control" id="control-pizzas"></div>
         <div class="control" id="control-ballWeight"></div>
       </div>
-      <div class="total">
-        <div><div class="total-label">Total dough</div><div class="total-detail" id="totalLabel"></div></div>
-        <div class="derived-shell value-shell" id="control-total"></div>
-      </div>
     </section>
     <section class="panel" aria-labelledby="formulaHeading">
-      <div class="section-heading"><h2 id="formulaHeading">Reference formula</h2><span class="section-meta">1,500 g batch</span></div>
+      <div class="section-heading"><h2 id="formulaHeading">Base recipe</h2><span class="section-meta">Per 1,500 g of dough</span></div>
       <div class="control hydration-row" id="control-hydration"></div>
       <div class="formula-grid">
         <div class="control" id="control-yeast"></div>
@@ -211,7 +168,7 @@ h2{font-size:15px;font-weight:750;margin:0}
     </section>
     <div id="error" class="error" role="alert" hidden></div>
     <section class="panel results-panel" aria-labelledby="ingredientsHeading">
-      <div class="section-heading"><h2 id="ingredientsHeading">Ingredients</h2><span class="section-meta" title="Volume conversions depend on the ingredient and are approximate.">Volume conversions approximate</span></div>
+      <div class="section-heading"><h2 id="ingredientsHeading">Ingredients</h2><span id="totalLabel" class="total-detail"></span></div>
       <div class="results-list" id="results"></div>
       <div class="actions">
         <button class="action" id="resetBtn" type="button">Reset</button>
@@ -291,8 +248,9 @@ h2{font-size:15px;font-weight:750;margin:0}
   function save(){
     try{localStorage.setItem(storageKey,JSON.stringify({version:2,state,units}));}catch{}
   }
+  const formats=[0,1,2,3].map(maximumFractionDigits=>new Intl.NumberFormat(undefined,{maximumFractionDigits}));
   function fmt(v,d=2){
-    return new Intl.NumberFormat(undefined,{maximumFractionDigits:d}).format(Math.abs(v)<1e-10?0:v);
+    return formats[d].format(Math.abs(v)<1e-10?0:v);
   }
   function fraction(v){
     const whole=Math.floor(v), part=v-whole;
@@ -426,6 +384,7 @@ h2{font-size:15px;font-weight:750;margin:0}
     toastTimer=setTimeout(()=>$('toast').hidden=true,3000);
   }
   function setError(message=''){
+    if(invalidMessage===message)return;
     invalidMessage=message;
     $('error').textContent=message;$('error').hidden=!message;
   }
@@ -446,25 +405,34 @@ h2{font-size:15px;font-weight:750;margin:0}
     let holder=root;
     if(!derived){
       const head=document.createElement('div');head.className='field-heading';
-      const label=document.createElement('span');label.className='field-label';label.textContent=spec.label;head.append(label);
+      const label=document.createElement('span');label.className='field-label';label.textContent=key==='ballWeight'?'Per pizza':spec.label;head.append(label);
       const reset=document.createElement('button');reset.className='field-reset';reset.type='button';reset.textContent='↺';reset.title='Restore '+spec.label.toLowerCase()+' to default';reset.setAttribute('aria-label',reset.title);reset.hidden=true;
       reset.addEventListener('click',()=>{clearTransient();apply(key,defaults[key]);});head.append(reset);
       root.append(head);control.reset=reset;
       const ribbon=document.createElement('div');ribbon.className='ribbon'+(spec.mode==='compact'?' compact':'');root.append(ribbon);holder=ribbon;
     }
     const slot=derived?root:document.createElement('div');slot.classList.add('value-shell');
-    const value=document.createElement('button');value.type='button';value.className='num-value';value.innerHTML='<span class="value-main"></span><span class="value-unit"></span>'+(derived?pencil:'<span class="scrub-mark" aria-hidden="true"></span>');
+    const value=document.createElement('button');value.type='button';value.className='num-value';value.innerHTML='<span class="value-main"></span><span class="value-unit"></span>'+(derived?pencil:'');
     slot.append(value);
     control.value=value;control.slot=slot;control.main=value.querySelector('.value-main');control.unit=value.querySelector('.value-unit');
     if(!derived){
       const offsets=spec.mode==='wide'?[-2,-1,1,2]:[-1,1];
       const makeJump=offset=>{
         const b=document.createElement('button');b.type='button';b.className='jump';
-        if(spec.mode==='wide')b.innerHTML='<span class="jump-main"></span><span class="jump-delta"></span>';
-        else b.textContent=offset<0?'−':'+';
-        const delta=()=>Math.sign(offset)*(Math.abs(offset)===2?steps(key).coarse:steps(key).fine);
-        const run=()=>{clearTransient();const n=target(key,delta());if(n!==null)apply(key,n);};
-        bindHold(b,run);control.buttons.push({b,delta,offset});return b;
+        const delta=Math.sign(offset)*(Math.abs(offset)===2?spec.coarse:spec.fine);
+        const sign=delta<0?'−':'+';
+        const step=fmt(Math.abs(delta));
+        if(Math.abs(offset)===2)b.classList.add('coarse');
+        b.textContent=sign+(spec.mode==='wide'?step:'');
+        const action=(delta<0?'Decrease ':'Increase ')+spec.label+' by '+step+' '+spec.unit;
+        b.setAttribute('aria-label',action);b.title=action;
+        const run=persist=>{
+          clearTransient();
+          if(b.disabled)return;
+          const next=target(key,delta);
+          if(next!==null)apply(key,next,state,persist);
+        };
+        bindHold(b,run);control.buttons.push({b,delta});return b;
       };
       for(const offset of offsets.filter(x=>x<0))holder.append(makeJump(offset));
       holder.append(slot);
@@ -482,53 +450,86 @@ h2{font-size:15px;font-weight:750;margin:0}
     controls.set(key,control);
   }
 
+  // A tap steps on release. A sustained press repeats without an extra click on release.
   function bindHold(button,run){
-    let delay=null,repeat=null,count=0,held=false,pointer=null;
-    const stop=()=>{clearTimeout(delay);clearTimeout(repeat);delay=repeat=null;pointer=null;};
-    const tick=()=>{if(button.disabled){stop();return;}held=true;run();count++;repeat=setTimeout(tick,Math.max(65,230-count*15));};
+    let timer, pointer=null, repeated=false, cancelled=false;
+    const stop=e=>{
+      if(pointer===null || (e?.pointerId!=null && e.pointerId!==pointer))return;
+      clearTimeout(timer);pointer=null;button.onpointermove=null;
+      if(repeated)save();
+    };
     button.addEventListener('pointerdown',e=>{
-      if(e.button!==0||button.disabled)return;
-      stop();pointer=e.pointerId;held=false;count=0;
+      if(e.button!==0||!e.isPrimary||button.disabled)return;
+      stop();pointer=e.pointerId;repeated=cancelled=false;
+      const startX=e.clientX,startY=e.clientY;
+      const cancelOnMove=ev=>{
+        if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>15){cancelled=true;stop(ev);}
+      };
+      button.onpointermove=cancelOnMove;
       try{button.setPointerCapture(pointer);}catch{}
-      delay=setTimeout(tick,390);
+      let ticks=0;
+      const repeat=()=>{
+        if(button.disabled||pointer===null){stop();return;}
+        repeated=true;run(false);
+        if(pointer!==null)timer=setTimeout(repeat,Math.max(85,200-18*ticks++));
+      };
+      timer=setTimeout(repeat,370);
     });
-    for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,stop);
-    button.addEventListener('click',e=>{if(e.detail>0&&held){held=false;return;}held=false;run();});
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,stop);
     window.addEventListener('blur',stop);
+    button.addEventListener('click',e=>{if((!repeated&&!cancelled)||e.detail===0)run(true);repeated=cancelled=false;});
   }
   function bindScrub(control){
     const el=control.value,key=control.key;
-    let drag=null,suppressClick=false,suppressTimer=null;
+    let drag=null,suppress=false,frame=0;
+    function draw(){
+      frame=0;
+      if(!drag)return;
+      const [lo,hi]=drag.range;
+      const raw=drag.value+drag.ticks*drag.step;
+      const next=drag.ticks===0?drag.value:Math.min(hi,Math.max(lo,+raw.toFixed(9)));
+      if(drag.last!==next && apply(key,next,drag.base,false))drag.last=next;
+    }
     el.addEventListener('pointerdown',e=>{
       if(e.button!==0||!e.isPrimary)return;
       if(activeEdit)finishEdit(false);
-      suppressClick=false;
-      drag={id:e.pointerId,x:e.clientX,y:e.clientY,value:getValue(key),moved:false,last:getValue(key),base:{...state}};
+      suppress=false;
+      const value=getValue(key);
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,value,last:value,base:state,
+        moved:false,ticks:0,range:limits(key),step:steps(key).fine};
+      try{el.setPointerCapture(e.pointerId);}catch{}
     });
     el.addEventListener('pointermove',e=>{
       if(!drag||drag.id!==e.pointerId)return;
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
       if(!drag.moved){
-        if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){drag=null;return;}
-        if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
-        drag.moved=true;try{el.setPointerCapture(e.pointerId);}catch{}
+        if(Math.abs(dy)>7&&Math.abs(dy)>Math.abs(dx)){suppress=true;drag=null;return;}
+        if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy))return;
+        suppress=drag.moved=true;el.classList.add('scrubbing');
       }
-      e.preventDefault();
-      const distance=Math.abs(dx)-8,sign=Math.sign(dx),step=steps(key);
-      const fineTicks=Math.floor(Math.max(0,Math.min(distance,42))/9);
-      const fasterTicks=Math.floor(Math.max(0,distance-42)/14);
-      const [lo,hi]=limits(key);
-      const next=Math.max(lo,Math.min(hi,Math.round((drag.value+sign*(fineTicks*step.fine+fasterTicks*step.coarse))*1e9)/1e9));
-      if(Math.abs(next-drag.last)>1e-8){if(apply(key,next,drag.base,false))drag.last=next;}
+      // Same distance in either direction always reverses the same number of steps.
+      const ticks=Math.sign(dx)*Math.floor((Math.abs(dx)+6)/16);
+      if(ticks!==drag.ticks){
+        drag.ticks=ticks;
+        if(!frame)frame=requestAnimationFrame(draw);
+      }
     });
     const finish=e=>{
-      if(!drag||drag.id!==e.pointerId)return;
-      if(drag.moved){suppressClick=true;clearTimeout(suppressTimer);suppressTimer=setTimeout(()=>suppressClick=false,350);save();}
+      if(!drag||(e.pointerId!=null&&e.pointerId!==drag.id))return;
+      if(frame){cancelAnimationFrame(frame);frame=0;}
+      if(drag.moved){
+        if(e.type==='pointercancel'){state=drag.base;render();}
+        else {draw();save();}
+        el.classList.remove('scrubbing');
+      }
       drag=null;
     };
-    el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);el.addEventListener('lostpointercapture',finish);
-    el.addEventListener('pointerleave',()=>{if(drag&&!drag.moved)drag=null;});
-    el.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},true);
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,finish);
+    window.addEventListener('blur',finish);
+    el.addEventListener('click',e=>{
+      if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}
+      suppress=false;
+    },true);
   }
 
   function startEdit(key){
@@ -536,11 +537,22 @@ h2{font-size:15px;font-weight:750;margin:0}
     if(activeEdit)finishEdit(false);
     const control=controls.get(key), baseValue=getValue(key);
     const input=document.createElement('input');
-    input.className='num-editor';input.type='text';input.inputMode='text';input.autocomplete='off';input.autocapitalize='off';input.spellcheck=false;
+    input.className='num-editor';input.type='text';input.inputMode=key==='pizzas'?'numeric':'decimal';input.enterKeyHint='done';input.autocomplete='off';input.autocapitalize='off';input.spellcheck=false;
     input.setAttribute('aria-label',specs[key].label+(getUnit(key)?' in '+getUnit(key):''));input.setAttribute('aria-describedby','error');input.setAttribute('aria-invalid','false');
     input.value=String(Number(baseValue.toFixed(6)));
-    activeEdit={key,input,control,base:{...state},baseValue,valid:true};
-    control.value.hidden=true;control.value.style.display='none';control.slot.append(input);
+    const mode=document.createElement('button');
+    mode.type='button';mode.className='keyboard-mode';mode.textContent='ABC';
+    mode.setAttribute('aria-label','Use full keyboard for units and arithmetic');
+    mode.addEventListener('pointerdown',e=>e.preventDefault());
+    mode.addEventListener('click',()=>{
+      const letters=input.inputMode!=='text';
+      input.inputMode=letters?'text':key==='pizzas'?'numeric':'decimal';
+      mode.textContent=letters?'123':'ABC';
+      mode.setAttribute('aria-label',letters?'Use numeric keyboard':'Use full keyboard for units and arithmetic');
+      input.focus();
+    });
+    activeEdit={key,input,mode,control,base:{...state},baseValue,valid:true};
+    control.value.hidden=true;control.value.style.display='none';control.slot.append(input,mode);
     (control.derived?control.slot:control.slot.parentElement).classList.add('is-editing');
     const preview=()=>{
       const a=activeEdit;if(!a||a.input!==input)return;
@@ -554,51 +566,67 @@ h2{font-size:15px;font-weight:750;margin:0}
       if(e.key==='Enter'){e.preventDefault();if(activeEdit?.valid)finishEdit(false,true);else input.focus();}
       if(e.key==='Escape'){e.preventDefault();finishEdit(true,true);}
     });
-    input.addEventListener('blur',()=>{if(activeEdit?.input===input)finishEdit(false);});
-    input.focus({preventScroll:true});input.select();
+    const leave=e=>{
+      if(activeEdit?.input===input && e.relatedTarget!==input && e.relatedTarget!==mode)finishEdit(false);
+    };
+    input.addEventListener('blur',leave);mode.addEventListener('blur',leave);
+    input.focus();input.select();
   }
   function finishEdit(cancel=false,focus=false){
     const a=activeEdit;if(!a)return;
     activeEdit=null;
     if(cancel||!a.valid){state=a.base;if(!cancel)announce('Not applied: '+invalidMessage);}
-    a.input.remove();
+    a.input.remove();a.mode.remove();
     (a.control.derived?a.control.slot:a.control.slot.parentElement).classList.remove('is-editing');
     a.control.value.hidden=false;a.control.value.style.display='';
     setError();render();save();
     if(focus)a.control.value.focus({preventScroll:true});
   }
 
+  function writeText(node,text){
+    if(node.textContent!==text)node.textContent=text;
+  }
   function render(){
-    const recipe=calculate(state);
-    const valid=!invalidMessage;
+    const recipe=calculate(state),valid=!invalidMessage;
     for(const [key,c] of controls){
-      const v=getValue(key),unit=getUnit(key);
-      if(c.reset)c.reset.hidden=Math.abs(v-defaults[key])<1e-9;
-      c.main.textContent=!valid&&c.derived?'—':formatControl(key,v);
-      c.unit.textContent=key==='flour'?'':unit;
-      c.unit.hidden=!c.unit.textContent;
-      c.value.setAttribute('aria-label',specs[key].label+': '+formatControl(key,v)+(unit?' '+unit:'')+'. Tap to edit or drag to adjust.');
-      c.value.title='Tap to enter a value; drag to adjust';
-      for(const {b,delta,offset} of c.buttons){
-        const n=target(key,delta());let okay=n!==null;
-        if(okay){try{changeValue(key,n);}catch{okay=false;}}
-        // At the edge, do not show the same target on both fine and coarse buttons.
-        if(Math.abs(offset)===2){const near=target(key,Math.sign(offset)*steps(key).fine);if(n!==null&&near!==null&&Math.abs(n-near)<1e-8)okay=false;}
-        b.disabled=!okay;
-        if(c.spec.mode==='wide'){
-          b.querySelector('.jump-main').textContent=okay?formatControl(key,n):'—';
-          const actual=okay?n-v:delta();b.querySelector('.jump-delta').textContent=(actual<0?'−':'+')+fmt(Math.abs(actual),2);
-        }
-        b.setAttribute('aria-label',(offset<0?'Decrease ':'Increase ')+specs[key].label+' by '+fmt(Math.abs(okay?n-v:delta()),2)+(unit?' '+unit:''));
+      const unit=getUnit(key);
+      const v=key==='flour'?fromGrams(recipe.flour,'flour',unit):key==='total'?recipe.total:state[key];
+      const blank=c.derived&&!valid;
+      if(c.last!==v||c.lastUnit!==unit||c.blank!==blank){
+        c.last=v;c.lastUnit=unit;c.blank=blank;
+        if(c.reset)c.reset.hidden=Math.abs(v-defaults[key])<1e-9;
+        const text=blank?'—':formatControl(key,v);
+        writeText(c.main,key==='flour'&&!blank&&['tsp','tbsp'].includes(unit)?'≈ '+text:text);
+        writeText(c.unit,key==='flour'?'':unit);
+        c.unit.hidden=!c.unit.textContent;
+        c.value.classList.toggle('long',text.length>4);
+        c.value.setAttribute('aria-label',specs[key].label+' '+text+' '+unit+', tap to edit or drag to adjust');
+      }
+      if(c.derived)continue;
+      const [min,max]=limits(key);
+      if(c.checked===v && c.min===min && c.max===max)continue;
+      c.checked=v;c.min=min;c.max=max;
+      for(const {b,delta} of c.buttons){
+        const raw=v+delta;
+        const disabled=raw<min-1e-9||raw>max+1e-9;
+        if(b.disabled!==disabled)b.disabled=disabled;
       }
     }
-    $('totalLabel').textContent=valid?fmt(state.pizzas,0)+' × '+fmt(state.ballWeight,2)+' g':'Invalid entry';
+    writeText($('totalLabel'),valid?state.pizzas+' × '+fmt(state.ballWeight,2)+' g':'Check entry');
     for(const [key] of ingredients){
-      if(key!=='flour')resultEls[key].amount.textContent=valid?formatAmount(fromGrams(recipe[key],key,units[key]),units[key]):'—';
-      resultEls[key].select.value=units[key];
+      const row=resultEls[key],unit=units[key];
+      if(key!=='flour'&&(row.last!==recipe[key]||row.unit!==unit||row.valid!==valid)){
+        row.last=recipe[key];row.unit=unit;row.valid=valid;
+        const spoon=unit==='tsp'||unit==='tbsp';
+        const approx=spoon!==formulaKeys.includes(key);
+        writeText(row.amount,valid?(approx?'≈ ':'')+formatAmount(fromGrams(recipe[key],key,unit),unit):'—');
+      }
+      if(row.select.value!==unit)row.select.value=unit;
     }
-    $('copyBtn').disabled=!valid;$('exportBtn').disabled=!valid;
-    if(!valid)closeMenu();
+    if($('copyBtn').disabled!==!valid){
+      $('copyBtn').disabled=$('exportBtn').disabled=!valid;
+      if(!valid)closeMenu();
+    }
   }
 
   function makeResults(){

@@ -43,6 +43,10 @@ h1{margin:0;font-size:24px;font-weight:760;letter-spacing:-.7px;line-height:1.15
 .scrub-mark{width:18px;height:3px;border-radius:4px;background:currentColor;opacity:.25;margin-top:3px}
 .num-editor{width:100%;min-width:0;min-height:44px;border:1px solid var(--accent);border-radius:7px;background:#fff;text-align:center;color:var(--text);font-size:16px;font-weight:700;outline-offset:0;padding:3px 2px; font-variant-numeric:tabular-nums}
 .num-editor[aria-invalid=true]{border-color:var(--danger);outline-color:var(--danger)}
+.ribbon.is-editing,.ribbon.compact.is-editing{grid-template-columns:minmax(0,1fr)}
+.ribbon.is-editing .jump{display:none}
+.ribbon.is-editing .num-editor{min-height:48px;padding:5px 12px}
+.derived-shell.is-editing{width:clamp(105px,28vw,150px);min-width:105px}
 .section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:7px;margin:0 0 9px}
 h2{font-size:15px;font-weight:750;margin:0}
 .section-meta{color:var(--muted);font-size:11px;text-align:right}
@@ -458,9 +462,10 @@ h2{font-size:15px;font-weight:750;margin:0}
     const input=document.createElement('input');
     input.className='num-editor';input.type='text';input.inputMode='text';input.autocomplete='off';input.autocapitalize='off';input.spellcheck=false;
     input.setAttribute('aria-label',specs[key].label+(getUnit(key)?' in '+getUnit(key):''));input.setAttribute('aria-describedby','error');input.setAttribute('aria-invalid','false');
-    input.value=String(Number(baseValue.toFixed(8)));
+    input.value=String(Number(baseValue.toFixed(6)));
     activeEdit={key,input,control,base:{...state},baseValue,valid:true};
     control.value.hidden=true;control.value.style.display='none';control.slot.append(input);
+    (control.derived?control.slot:control.slot.parentElement).classList.add('is-editing');
     const preview=()=>{
       const a=activeEdit;if(!a||a.input!==input)return;
       try{
@@ -481,6 +486,7 @@ h2{font-size:15px;font-weight:750;margin:0}
     activeEdit=null;
     if(cancel||!a.valid){state=a.base;if(!cancel)announce('Not applied: '+invalidMessage);}
     a.input.remove();
+    (a.control.derived?a.control.slot:a.control.slot.parentElement).classList.remove('is-editing');
     a.control.value.hidden=false;a.control.value.style.display='';
     setError();render();save();
     if(focus)a.control.value.focus({preventScroll:true});

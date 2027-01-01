@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#164d3c">
-<title>Personal Pizza Dough</title>
+<title>Bread &amp; Pizza Dough</title>
 <style>
 :root{
   color-scheme:light;
@@ -138,6 +138,7 @@ h2{font-size:15px;letter-spacing:-.2px}
  .total .num-value{font-size:17px}
  .batch-grid .field-reset,.hydration-row .field-reset{height:19px}
 }
+.recipe-tabs{display:flex;gap:4px;padding:5px var(--pad);background:var(--soft);border-bottom:1px solid var(--line)}.recipe-tabs button{flex:1;min-height:32px;border-radius:7px;font-weight:650;color:var(--accent)}.recipe-tabs button[aria-selected=true]{background:var(--accent);color:white}.gf-amount{text-align:right;font-weight:700}.gf-count{width:100%;text-align:center;background:var(--mint);border-radius:8px;font-weight:730;font-size:18px}.gf-row{grid-template-columns:minmax(0,1fr) auto 76px}
 </style>
 </head>
 <body>
@@ -149,7 +150,8 @@ h2{font-size:15px;letter-spacing:-.2px}
       <div class="derived-shell value-shell" id="control-total"></div>
     </div>
   </header>
-  <main>
+<nav class="recipe-tabs" role="tablist" aria-label="Recipes"><button id="pizza-tab" role="tab" aria-selected="true" aria-controls="pizza-panel">Pizza Dough</button><button id="gf-tab" role="tab" aria-selected="false" aria-controls="gf-panel" tabindex="-1">GF Bread</button></nav><main id="gf-panel" role="tabpanel" aria-labelledby="gf-tab" hidden><section class="panel"><div class="control"><span class="field-label">Baguettes</span><div class="ribbon compact"><button class="jump" id="gf-minus" aria-label="Fewer baguettes">−</button><input class="gf-count" id="gf-count" type="number" min="1" max="99" step="1" value="3" aria-label="Baguettes"><button class="jump" id="gf-plus" aria-label="More baguettes">+</button></div></div></section><section class="panel results-panel"><div class="section-heading"><h2>Ingredients</h2><span class="section-meta" id="gf-yield"></span></div><div id="gf-results"></div><div class="actions"><button class="action" id="gf-reset">Reset</button><button class="action primary" id="gf-copy">Copy recipe</button><button class="action" id="gf-png" aria-label="Download recipe image"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></button></div></section></main>
+  <main id="pizza-panel" role="tabpanel" aria-labelledby="pizza-tab">
     <section class="panel" aria-label="Batch size">
       <div class="batch-grid">
         <div class="control" id="control-pizzas"></div>
@@ -714,5 +716,6 @@ h2{font-size:15px;letter-spacing:-.2px}
   render();
 })();
 </script>
+<script>(()=>{'use strict';const $=id=>document.getElementById(id),items=[['King Arthur GF flour',405,'g'],['Water',468,'g'],['Salt',1.5,'tsp'],['Sugar',1,'tbsp'],['Yeast',.75,'tsp']];let n=3;try{const v=Number(localStorage.getItem('gf-baguettes'));if(Number.isInteger(v)&&v>=1&&v<=99)n=v;}catch{}const fmt=v=>new Intl.NumberFormat(undefined,{maximumFractionDigits:3}).format(v);const rows=()=>items.map(([name,amount,unit])=>[name,fmt(amount*n/3),unit]);function render(){ $('gf-count').value=n;$('gf-yield').textContent=n+' baguette'+(n===1?'':'s');$('gf-minus').disabled=n===1;$('gf-plus').disabled=n===99;$('gf-results').replaceChildren(...rows().map(([name,amount,unit])=>{const row=document.createElement('div');row.className='result-row gf-row';for(const [value,cls] of [[name,'result-name'],[amount,'gf-amount'],[unit,'section-meta']]){const el=document.createElement('span');el.className=cls;el.textContent=value;row.append(el);}return row;}));try{localStorage.setItem('gf-baguettes',String(n));}catch{}}function set(v){if(Number.isInteger(v)&&v>=1&&v<=99)n=v;render();} $('gf-minus').onclick=()=>set(n-1);$('gf-plus').onclick=()=>set(n+1);$('gf-count').onchange=e=>set(Number(e.target.value));$('gf-reset').onclick=()=>set(3);const recipe=()=>['GF Baguettes — '+n,...rows().map(r=>r[0]+': '+r[1]+' '+r[2])].join('\n');$('gf-copy').onclick=async()=>{try{await navigator.clipboard.writeText(recipe());$('gf-copy').textContent='Copied';setTimeout(()=>$('gf-copy').textContent='Copy recipe',1500);}catch{window.prompt('Copy recipe:',recipe());}};$('gf-png').onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=800;const x=c.getContext('2d');if(!x)return;x.fillStyle='#fff';x.fillRect(0,0,1080,800);x.fillStyle='#164d3c';x.fillRect(0,0,1080,140);x.fillStyle='#fff';x.font='bold 48px system-ui';x.fillText('GF Baguettes — '+n,48,86);x.font='34px system-ui';rows().forEach(([name,amount,unit],i)=>{const y=220+i*105;x.fillStyle='#172f28';x.textAlign='left';x.fillText(name,48,y);x.textAlign='right';x.fillText(amount+' '+unit,1032,y);});c.toBlob(b=>{if(!b)return;const url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='gf-baguettes-'+n+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);});};const header=document.querySelector('.app header');function tab(gf){$('pizza-panel').hidden=gf;$('gf-panel').hidden=!gf;header.hidden=gf;for(const [id,active] of [['pizza-tab',!gf],['gf-tab',gf]]){$(id).setAttribute('aria-selected',String(active));$(id).tabIndex=active?0:-1;}}$('pizza-tab').onclick=()=>tab(false);$('gf-tab').onclick=()=>tab(true);document.querySelector('.recipe-tabs').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const gf=e.key==='End'||(e.key!=='Home'&&$('pizza-tab').getAttribute('aria-selected')==='true');tab(gf);$(gf?'gf-tab':'pizza-tab').focus();}});render();})();</script>
 </body>
 </html>
